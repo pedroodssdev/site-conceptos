@@ -1,0 +1,588 @@
+@import url('https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* ============================= */
+/* IMPORTS & VARIÁVEIS */
+/* ============================= */
+
+
+:root {
+    --fundo: #ffffff;
+    --primeira-cor: #406E8C;
+    --segunda-cor: #304A61;
+    --terceira-cor: #91C6DF;
+    --quarta-cor: #609ABC;
+    --cor-escura: #0D0D0D;
+
+    /* Fontes responsivas */
+    --h1: clamp(1.8rem, 4vw, 2.6rem);
+    --h2: clamp(1.6rem, 3vw, 2rem);
+    --texto: clamp(0.95rem, 2.4vw, 1.1rem);
+}
+
+/* ============================= */
+/* RESET */
+/* ============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Saira Condensed', Arial, Helvetica, sans-serif;
+}
+
+body {
+    font-family: 'Saira Condensed', sans-serif;
+    background: var(--fundo);
+    color: var(--segunda-cor);
+    line-height: 1.5;
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 10%;
+    background: var(--fundo);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    /* TRANSIÇÃO ADICIONADA: só isso foi incluído para suavizar a mudança */
+    transition: background-color .30s ease, padding .30s ease, box-shadow .30s ease;
+}
+
+/* regra que já existia — mantém a cor ao rolar */
+#header.scrolled {
+  background-color: var(--segunda-cor); /* altera aqui só se quiser outra cor */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  /* opcional: diminuir padding ao rolar (comente se não quiser) */
+  padding: 12px 10%;
+}
+
+/* textos e ícones do header em estado scrolled */
+#header.scrolled nav ul li a {
+    color: #ffffff;
+}
+
+#header.scrolled nav ul li a:hover {
+    color: #ccc;
+}
+
+#header.scrolled .menu-toggle div {
+    background-color: #ffffff;
+}
+
+
+
+.logo {
+    width: 300px;
+}
+
+/* inverter o logo (se quiser branco) - mantém sua regra original */
+#header.scrolled #logo {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 768px) {
+    #header.scrolled nav ul li a {
+        color: var(--segunda-cor); /* volta a cor normal */
+    }
+
+    #header.scrolled nav ul li a:hover {
+        color: var(--terceira-cor); /* cor do hover normal */
+    }
+}
+
+/* MENU DESKTOP */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 26px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--segunda-cor);
+    font-weight: 500;
+    font-size: 22px;
+    transition: .3s;
+}
+
+nav ul li a:hover {
+    color: var(--terceira-cor);
+}
+
+/* MENU MOBILE */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle div {
+    width: 28px;
+    height: 3px;
+    background: var(--cor-escura);
+    transition: .3s;
+    border-radius: 2px;
+}
+
+.menu-toggle.active div:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-toggle.active div:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* ============================= */
+/* HERO */
+/* ============================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 10%;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    max-width: 520px;
+}
+
+.hero-text h1 {
+    font-size: var(--h1);
+    margin-bottom: 18px;
+    line-height: 1.18;
+}
+
+.hero-text p {
+    font-size: var(--texto);
+    margin-bottom: 22px;
+    color: #475569;
+}
+
+.hero-text button {
+    padding: 14px 22px;
+    border-radius: 10px;
+    border: none;
+    background: var(--primeira-cor);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: .3s;
+}
+
+.hero-text button:hover {
+    background: var(--segunda-cor);
+}
+
+/* MOCKUP */
+.mock-box {
+    width: clamp(240px, 40vw, 320px);
+    height: clamp(340px, 50vw, 440px);
+    background: linear-gradient(180deg, #e0f2fe, #fff);
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================= */
+/* FEATURES */
+/* ============================= */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    padding: 70px 10%;
+    gap: 26px;
+}
+
+.feature {
+    background: #fff;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+}
+
+/* ============================= */
+/* CONTATO */
+/* ============================= */
+.contato {
+    background: var(--fundo);
+    padding: 60px 5%;
+    overflow-x: hidden;
+}
+
+.contato .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.contato h2 {
+    text-align: center;
+    font-size: var(--h2);
+    color: var(--segunda-cor);
+    margin-bottom: 40px;
+}
+
+/* DUAS COLUNAS RESPONSIVAS SEM ESTOURAR */
+.conteudo-contato {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    width: 100%;
+}
+
+/* FORM RESPONSIVO */
+.form-contato {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: var(--texto);
+}
+
+textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+/* BOTÃO 100% NO MOBILE */
+.form-contato button {
+    background: var(--primeira-cor);
+    color: #fff;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-contato button:hover {
+    background: var(--segunda-cor);
+}
+
+/* INFO LATERAL */
+.info-contato {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.info-contato h3 {  
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.info-contato p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cor-escura);
+}
+
+/* ============================= */
+/* MOBILE */
+/* ============================= */
+@media (max-width: 768px) {
+    .contato {
+        padding: 50px 6%;
+    }
+
+    .conteudo-contato {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .form-contato button {
+        width: 100%;
+    }
+}
+
+/* ============================= */
+/* FUNCIONALIDADES */
+/* ============================= */
+.funcionalidades {
+    padding: 80px 10%;
+    text-align: center;
+    background: var(--fundo);
+}
+
+.func-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.func-item {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: .3s;
+}
+
+.func-item:hover {
+    transform: translateY(-6px);
+}
+
+.funcionalidades p {
+    padding-bottom: 30px;
+    color: var(--segunda-cor);
+}
+
+
+/* ============================= */
+/* SOBRE */
+/* ============================= */
+.sobre {
+    background: var(--segunda-cor);
+    padding: 70px 10%;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.sobre, p {
+    font-size: 20px;
+    color: #ffffff;
+}
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+footer {
+    margin-top: 10px;
+    padding: 30px;
+    text-align: center;
+    color: var(--segunda-cor);
+    background-color: var(--primeira-);
+}
+
+/* ============================= */
+/* RESPONSIVIDADE */
+/* ============================= */
+@media (max-width: 900px) {
+    .hero {
+        padding: 50px 7%;
+        text-align: center;
+    }
+
+    .hero-text button {
+        width: 100%;
+    }
+
+    nav ul {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Menu */
+    .menu-toggle {
+        display: flex;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        background: #fff;
+        position: absolute;
+        top: 70px;
+        right: 5%;
+        width: 75%;
+        padding: 26px;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+        gap: 20px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    /* Hero */
+    .hero {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .mock-box {
+        margin-top: 20px;
+    }
+
+    /* Features */
+    .features {
+        grid-template-columns: 1fr;
+        padding: 50px 7%;
+    }
+
+    /* Contato */
+    .conteudo-contato {
+        flex-direction: column;
+    }
+
+    /* Funcionalidades */
+    .func-grid {
+        grid-template-columns: 1fr;
+        padding: 50px 7%;
+    }
+
+    .logo {
+        width: 180px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 1.7rem;
+    }
+
+    .mock-box {
+        width: 220px;
+        height: 320px;
+    }
+
+    nav ul {
+        width: 85%;
+        right: 7%;
+    }
+}
+
+/* --- WhatsApp Icon + Bubble --- */
+.whatsapp-wrapper {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1300;
+}
+
+.whatsapp-float {
+    background: #25D366;
+    color: #fff;
+    font-size: 22px;
+    border-radius: 50%;
+    padding: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    transition: transform 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.08);
+}
+
+/* Balão animado */
+.whatsapp-bubble {
+    position: absolute;
+    right: 70px;
+    bottom: 8px;
+    background: #ffffff;
+    color: #111;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.whatsapp-bubble.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .whatsapp-bubble {
+        font-size: 0.8rem;
+        right: 60px;
+        bottom: 6px;
+    }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+
+/* ============================= */
+/* DIVISOR CURVADO ENTRE SECTIONS */
+/* ============================= */
+
+/* --- Divisor Esquerdo (entra pela esquerda) --- */
+.divisor-curvo {
+    position: relative;
+    width: 100%;
+    height: 80px; /* ALTURA IGUAL PARA TODOS */
+    overflow: hidden;
+}
+
+.divisor-curvo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 280px; /* LARGURA PADRÃO */
+    height: 100%; 
+    background: var(--segunda-cor); /* cor da próxima section */
+    border-bottom-right-radius: 50px; /* curva */
+}
+
+
+/* --- Divisor Direito (entra pela direita) --- */
+.divisor-direito {
+    position: relative;
+    width: 100%;
+    height: 80px;  /* MESMA ALTURA */
+    overflow: hidden;
+}
+
+.divisor-direito::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 280px; /* MESMA LARGURA */
+    height: 100%;
+    background: var(--segunda-cor); /* cor da próxima section */
+    border-top-left-radius: 50px; /* curva invertida */
+}
